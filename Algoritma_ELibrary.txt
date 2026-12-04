@@ -1,0 +1,85 @@
+Algoritma
+Nama: Nigel Revandha Kaylov
+Kelas: X-PPLG
+1. Algoritma Program
+Nama: Alexandria of the Digital Library
+Tujuan: Membuat sistem perpustakaan digital untuk mengelola data buku, melihat koleksi buku, meminjam buku, dan mengembalikan buku.
+A. Algoritma Utama
+1. Mulai program.
+2. Deklarasikan variabel untuk menyimpan data buku, username, password, dan pilihan menu.
+3. Inisialisasi seluruh status buku dengan nilai available.
+4. Tampilkan menu utama:
+o Login sebagai Admin.
+o Login sebagai User.
+o Keluar dari program.
+5. Masukkan pilihan menu.
+6. Jika memilih 0, program berhenti.
+7. Jika memilih 1, masuk ke proses Login Admin.
+8. Jika memilih 2, masuk ke proses Login User.
+9. Jika pilihan tidak sesuai, tampilkan pesan kesalahan.
+10. Kembali ke menu utama selama program belum ditutup.
+B. Algoritma Admin
+1. Masukkan username dan password Admin.
+2. Periksa apakah username dan password sesuai.
+3. Jika tidak sesuai, tampilkan pesan kesalahan dan kembali ke menu utama.
+4. Jika sesuai, tampilkan menu Admin:
+o Create Book.
+o View Book.
+o Edit Book.
+o Delete Book.
+o Logout.
+5. Jika memilih Create Book:
+o Periksa apakah jumlah buku sudah mencapai 100.
+o Jika belum, masukkan judul, penulis, penerbit, tahun terbit, dan kategori buku.
+o Simpan data buku dan tambahkan jumlah buku.
+6. Jika memilih View Book:
+o Periksa apakah terdapat buku.
+o Jika ada, tampilkan seluruh data buku beserta statusnya.
+7. Jika memilih Edit Book:
+o Periksa apakah terdapat buku.
+o Masukkan ID buku yang ingin diubah.
+o Periksa validitas ID.
+o Masukkan data buku yang baru.
+8. Jika memilih Delete Book:
+o Periksa apakah terdapat buku.
+o Masukkan ID buku.
+o Periksa status peminjaman dan validitas ID.
+o Jika buku tidak sedang dipinjam dan ID valid, hapus data buku.
+o Kurangi jumlah buku.
+9. Jika memilih Logout, kembali ke menu utama.
+10. Ulangi menu Admin selama belum Logout.
+C. Algoritma User
+1. Masukkan username dan password User.
+2. Periksa apakah username dan password sesuai.
+3. Jika tidak sesuai, tampilkan pesan kesalahan dan kembali ke menu utama.
+4. Jika sesuai, tampilkan menu User:
+o View Book.
+o Borrow Book.
+o Return Book.
+o Logout.
+5. Jika memilih View Book:
+o Periksa apakah terdapat buku.
+o Jika ada, tampilkan seluruh data buku.
+6. Jika memilih Borrow Book:
+o Periksa apakah terdapat buku.
+o Masukkan ID buku yang ingin dipinjam.
+o Periksa validitas ID.
+o Periksa status buku.
+o Jika tersedia, ubah status menjadi borrowed.
+7. Jika memilih Return Book:
+o Periksa apakah terdapat buku.
+o Masukkan ID buku yang ingin dikembalikan.
+o Periksa validitas ID.
+o Periksa status buku.
+o Jika sedang dipinjam, ubah status menjadi available.
+8. Jika memilih Logout, kembali ke menu utama.
+9. Ulangi menu User selama belum Logout.
+Program Ended.
+
+Deskripsi
+Algoritma Alexandria of the Digital Library mengatur sistem perpustakaan digital berbasis peran (Admin dan User) yang berjalan berulang hingga program dihentikan.
+* Algoritma Utama: Menginisialisasi data buku (kapasitas maksimal 100 dengan status awal available), kredensial, dan menu utama untuk masuk sebagai Admin, User, atau keluar program.
+* Algoritma Admin: Setelah login berhasil, Admin dapat menambah, melihat, mengedit, atau menghapus data buku (selama buku tidak sedang dipinjam), lalu logout kembali ke menu utama.
+* Algoritma User: Setelah login berhasil, User dapat melihat daftar buku, meminjam buku (mengubah status menjadi borrowed jika tersedia), dan mengembalikan buku (mengubah status menjadi available jika sedang dipinjam), lalu logout kembali ke menu utama.
+
+

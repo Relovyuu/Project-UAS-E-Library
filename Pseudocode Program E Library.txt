@@ -1,0 +1,171 @@
+Pseudocode Program
+Nama: Nigel Revandha Kaylov
+Kelas: X-PPLG
+A. Pseudocode Utama
+BEGIN
+    DECLARE jumlahBuku = 0
+    DECLARE books[100]
+    FOR i = 0 TO 99 DO
+        books[i].status = "available"
+    END FOR
+    REPEAT
+        DISPLAY "Epistemology of the Digital Library"
+        DISPLAY "1. Login As Admin"
+        DISPLAY "2. Login As User"
+        DISPLAY "0. Close"
+        INPUT login
+        IF login = 0 THEN
+            STOP
+        ELSE IF login = 1 THEN
+            CALL LOGIN_ADMIN
+        ELSE IF login = 2 THEN
+            CALL LOGIN_USER
+        ELSE
+            DISPLAY "Invalid menu choice"
+        END IF
+    UNTIL login = 0
+END
+
+B. Pseudocode Admin
+BEGIN LOGIN_ADMIN
+    INPUT username
+    INPUT password
+    IF username != "admin" OR password != "admin123" THEN
+        DISPLAY "Username or Password Incorrect"
+    ELSE
+        REPEAT
+            DISPLAY "1. Create Book"
+            DISPLAY "2. View Book"
+            DISPLAY "3. Edit Book"
+            DISPLAY "4. Delete Book"
+            DISPLAY "0. Logout"
+            INPUT pilihanAdmin
+            CASE pilihanAdmin OF
+                1:
+                    IF jumlahBuku >= 100 THEN
+                        DISPLAY "Daftar buku penuh"
+                    ELSE
+                        INPUT judul
+                        INPUT penulis
+                        INPUT penerbit
+                        INPUT tahunTerbit
+                        INPUT kategori
+                        books[jumlahBuku] = DATA BUKU
+                        books[jumlahBuku].status = "available"
+                        jumlahBuku = jumlahBuku + 1
+                    END IF
+                2:
+                    IF jumlahBuku = 0 THEN
+                        DISPLAY "Belum ada buku"
+                    ELSE
+                        FOR i = 0 TO jumlahBuku - 1 DO
+                            DISPLAY DATA BUKU DAN STATUS
+                        END FOR
+                    END IF
+                3:
+                    IF jumlahBuku = 0 THEN
+                        DISPLAY "No book can be edit"
+                    ELSE
+                        INPUT bukuDipilih
+                        IF bukuDipilih < 1 OR bukuDipilih > jumlahBuku THEN
+                            DISPLAY "Invalid book ID"
+                        ELSE
+                            INPUT judulBaru
+                            INPUT penulisBaru
+                            INPUT penerbitBaru
+                            INPUT tahunTerbitBaru
+                            INPUT kategoriBaru
+                            UPDATE DATA BUKU
+                        END IF
+                    END IF
+                4:
+                    IF jumlahBuku = 0 THEN
+                        DISPLAY "No book can be delete"
+                    ELSE
+                        INPUT bukuDipilih
+                        IF bukuDipilih >= 1 AND bukuDipilih <= jumlahBuku THEN
+                            IF books[bukuDipilih-1].status = "borrowed" THEN
+                                DISPLAY "Book is currently borrowed"
+                            ELSE
+                                DELETE DATA BUKU
+                                jumlahBuku = jumlahBuku - 1
+                                DISPLAY "Book deleted successfully"
+                            END IF
+                        ELSE
+                            DISPLAY "Invalid book ID"
+                        END IF
+                    END IF
+                0:
+                    DISPLAY "Logout"
+                OTHERWISE:
+                    DISPLAY "Invalid menu choice"
+            END CASE
+        UNTIL pilihanAdmin = 0
+    END IF
+END LOGIN_ADMIN
+
+C. Pseudocode User
+BEGIN LOGIN_USER
+    INPUT username
+    INPUT password
+    IF username != "user" OR password != "user123" THEN
+        DISPLAY "Username or Password Incorrect"
+    ELSE
+        REPEAT
+            DISPLAY "1. View Book"
+            DISPLAY "2. Borrow Book"
+            DISPLAY "3. Return Book"
+            DISPLAY "0. Logout"
+            INPUT pilihanUser
+            CASE pilihanUser OF
+                1:
+                    IF jumlahBuku = 0 THEN
+                        DISPLAY "Belum ada buku"
+                    ELSE
+                        FOR i = 0 TO jumlahBuku - 1 DO
+                            DISPLAY DATA BUKU DAN STATUS
+                        END FOR
+                    END IF
+                2:
+                    IF jumlahBuku = 0 THEN
+                        DISPLAY "No book can be borrow"
+                    ELSE
+                        INPUT bukuDipilih
+                        IF bukuDipilih < 1 OR bukuDipilih > jumlahBuku THEN
+                            DISPLAY "Invalid book ID"
+                        ELSE IF books[bukuDipilih-1].status = "borrowed" THEN
+                            DISPLAY "Book is already borrowed"
+                        ELSE
+                            books[bukuDipilih-1].status = "borrowed"
+                            DISPLAY "Book borrowed successfully"
+                        END IF
+                    END IF
+                3:
+                    IF jumlahBuku = 0 THEN
+                        DISPLAY "No book can be return"
+                    ELSE
+                        INPUT bukuDipilih
+                        IF bukuDipilih < 1 OR bukuDipilih > jumlahBuku THEN
+                            DISPLAY "Invalid book ID"
+                        ELSE IF books[bukuDipilih-1].status = "available" THEN
+                            DISPLAY "Book is not borrowed"
+                        ELSE
+                            books[bukuDipilih-1].status = "available"
+                            DISPLAY "Book returned successfully"
+                        END IF
+                    END IF
+                0:
+                    DISPLAY "Logout"
+                OTHERWISE:
+                    DISPLAY "Invalid menu choice"
+            END CASE
+        UNTIL pilihanUser = 0
+    END IF
+END LOGIN_USER
+
+Deskripsi
+Pseudocode Program E-Library (Epistemology of the Digital Library) merinci logika program berbasis array books[100] dan penghitung jumlahBuku dengan struktur kontrol (REPEAT...UNTIL, FOR, IF...ELSE, CASE) serta modul terpisah untuk Admin dan User.
+* Pseudocode Utama: Menginisialisasi jumlahBuku = 0 dan status "available" untuk 100 slot array, lalu menjalankan menu utama hingga memilih 0 (Close), memanggil LOGIN_ADMIN (1), atau LOGIN_USER (2).
+* Pseudocode Admin (LOGIN_ADMIN): Memvalidasi kredensial (admin / admin123) dan menyediakan fitur Create Book (cek batas 100), View Book, Edit Book, dan Delete Book (cek status "borrowed" dan validitas ID) hingga Logout.
+* Pseudocode User (LOGIN_USER): Memvalidasi kredensial (user / user123) dan menyediakan fitur View Book, Borrow Book (mengubah status menjadi "borrowed" jika tersedia), dan Return Book (mengubah status menjadi "available" jika sedang dipinjam) hingga Logout.
+

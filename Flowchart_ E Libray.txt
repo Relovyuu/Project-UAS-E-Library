@@ -1,0 +1,11 @@
+Flowchart 
+Nama: Nigel Revandha Kaylov
+Kelas: X-PPLG
+
+
+Deskripsi
+Flowchart E-Library memvisualisasikan alur eksekusi sistem perpustakaan digital secara grafis dari Start hingga End dengan percabangan peran Admin dan User serta perulangan menu.
+* Alur Utama: Menginisialisasi variabel dan array book, mengatur status awal menjadi available, menampilkan menu utama, lalu mengarahkan alur ke End (0), proses Login Admin (1), Login User (2), atau pesan Input Tidak Valid.
+* Alur Admin: Memvalidasi login Admin; jika berhasil, menjalankan menu Create Book (cek kapasitas >= 100), View Book (tampilan tabel dengan perulangan i), Edit Book, Delete Book (cek status "borrowed" dan kurangi Jumlah Buku), atau Log out kembali ke menu utama.
+* Alur User: Memvalidasi login User; jika berhasil, menjalankan menu View Book, Borrow Book (ubah status menjadi "Borrowed" jika tersedia), Return Book (ubah status menjadi "Available" jika sedang dipinjam), atau Log out kembali ke menu utama. 
+
