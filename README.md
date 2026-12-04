@@ -44,12 +44,13 @@ Sistem perpustakaan digital berbasis bahasa **C** (CLI) yang dirancang dengan pe
 │   ├── Pseudocode_Program_E_Library.txt
 │   └── Flowchart_E Library.txt
 ├── png/
-    ├── flowchart_E Library
+    ├── flowchart_E Library.png
+    ├── E_Library UseCase.drawio.png
 └── mockups/
     ├── 01_homepage.png
     ├── 02_login.png
-    ├── 03_admin_view_book.png
-    ├── 04_admin_create_book.png
-    ├── 05_admin_delete_book.png
-    ├── 06_user_borrow_book.png
+    ├── 03_admin_create_book.png
+    ├── 04_admin_view_book.png
+    ├── 06_admin_delete_book.png
+    ├── 07_user_borrow_book.png
     └── 07_user_return_book.png
