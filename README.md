@@ -33,6 +33,17 @@ Sistem perpustakaan digital berbasis bahasa **C** (CLI) yang dirancang dengan pe
 
 ---
 
+## Use Case Diagram
+Use Case Diagram ini memetakan hak akses serta interaksi dua aktor utama, yaitu **Admin** dan **User**, terhadap seluruh fungsionalitas sistem **Alexandria of the Digital Library**. **Admin** memiliki wewenang penuh atas manajemen katalog buku (menambah, melihat, mengubah, dan menghapus data buku), sedangkan **User** berperan dalam sirkulasi peminjaman (melihat daftar, meminjam, dan mengembalikan buku) setelah melewati proses autentikasi masing-masing.
+
+![Gambar UseCase Diagram](E_Library UseCase.drawio.png)
+
+## 3. Rancangan UI (Mockup)
+
+Rancangan antarmuka (mockup) ini memvisualisasikan alur penggunaan aplikasi dari sisi **Admin** maupun **User** dalam 7 layar utama bernuansa perpustakaan klasik. Desain ini mencakup halaman pemilihan peran, form autentikasi, tabel katalog buku (*View Book*), form penambahan data (*Create Book*), konfirmasi penghapusan dengan validasi status pinjam (*Delete Book*), serta antarmuka transaksi peminjaman (*Borrow Book*) dan pengembalian buku (*Return Book*).
+
+![Gambar Homepage](01_homepage.png)
+
 ## Struktur Repository
 
 ```text
@@ -51,6 +62,7 @@ Sistem perpustakaan digital berbasis bahasa **C** (CLI) yang dirancang dengan pe
     ├── 02_login.png
     ├── 03_admin_create_book.png
     ├── 04_admin_view_book.png
+    ├── 05_admin_edit_book.png
     ├── 06_admin_delete_book.png
     ├── 07_user_borrow_book.png
-    └── 07_user_return_book.png
+    └── 08_user_return_book.png
