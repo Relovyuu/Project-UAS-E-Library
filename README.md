@@ -1,1 +1,55 @@
-# Project-UAS-E-Library
+# Alexandria of the Digital Library
+
+Sistem perpustakaan digital berbasis bahasa **C** (CLI) yang dirancang dengan pemisahan peran **Admin** dan **User**, serta dilengkapi dokumentasi perancangan perangkat lunak berupa algoritma, pseudocode, flowchart, dan mockup antarmuka.
+
+> **Author:** Nigel Revandha Kaylov  
+> **Class:** X-PPLG
+
+---
+
+## Ringkasan Proyek
+
+**Alexandria of the Digital Library** mengelola katalog buku hingga kapasitas maksimal **100 buku** menggunakan array dari `struct library` (`judul`, `penulis`, `penerbit`, `tahunTerbit`, `kategori`, dan `status`). Seluruh entri buku diinisialisasi dengan status awal `"available"` dan diperbarui secara dinamis selama sesi program berjalan.
+
+---
+
+## Fitur Utama
+
+### 1. Autentikasi Berbasis Peran
+* **Admin Login:** `admin` / `admin123`
+* **User Login:** `user` / `user123`
+* Validasi kredensial dan navigasi menu berulang hingga pengguna memilih keluar (`0`) atau *logout*.
+
+### 2. Portal Admin
+* **Create Book:** Menambahkan buku baru (judul, penulis, penerbit, tahun terbit, kategori) selama jumlah buku `< 100` dengan status default `"available"`.
+* **View Book:** Menampilkan seluruh daftar buku beserta ID, metadata, dan status ketersediaan (`available` / `borrowed`).
+* **Edit Book:** Memperbarui seluruh detail buku berdasarkan ID buku yang valid.
+* **Delete Book:** Menghapus data buku berdasarkan ID yang valid dengan aturan proteksi—buku berstatus `"borrowed"` tidak dapat dihapus.
+
+### 3. Portal User
+* **View Book:** Melihat katalog buku beserta status terkini.
+* **Borrow Book:** Meminjam buku yang tersedia dan mengubah statusnya menjadi `"borrowed"` (menolak jika ID tidak valid atau buku sudah dipinjam).
+* **Return Book:** Mengembalikan buku yang sedang dipinjam dan mengubah statusnya kembali menjadi `"available"` (menolak jika ID tidak valid atau buku belum dipinjam).
+
+---
+
+## Struktur Repository
+
+```text
+├── README.md
+├── src/
+│   └── main.c
+├── txt/
+│   ├── Algoritma_ELibrary.txt
+│   ├── Pseudocode_Program_E_Library.txt
+│   └── Flowchart_E Library.txt
+├── png/
+    ├── flowchart_E Library
+└── mockups/
+    ├── 01_homepage.png
+    ├── 02_login.png
+    ├── 03_admin_view_book.png
+    ├── 04_admin_create_book.png
+    ├── 05_admin_delete_book.png
+    ├── 06_user_borrow_book.png
+    └── 07_user_return_book.png
