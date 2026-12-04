@@ -62,6 +62,11 @@ Rancangan antarmuka (mockup) ini memvisualisasikan alur penggunaan aplikasi dari
 Berikut adalah hasil tangkapan layar eksekusi program **Alexandria of the Digital Library** (`ePerpus.c`) saat dijalankan di terminal:
 
 ## Screenshot Output Program
+![Menu Utama](screenshoot_output/output_menuUtama.png)
+![Create Book](screenshoot_output/output_createBook.png)
+![View Book](screenshoot_output/output_viewBook.png)
+![Edit Book](screenshoot_output/output_editBook.png)
+![Delete Book](screenshoot_output/output_deleteBook.png)
 
 ---
 
